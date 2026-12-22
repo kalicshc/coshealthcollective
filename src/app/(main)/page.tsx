@@ -1,35 +1,34 @@
 import type { Metadata } from "next";
-import PreviewHomeClient from "./preview/home/PreviewHomeClient";
-import { HomeContentBand } from "./HomeContentBand";
+import Image from "next/image";
+import Link from "next/link";
+import { clinicFacts } from "@/lib/clinicFacts";
 
-// Homepage is now the cinematic aurora photo-flythrough (raw, un-color-graded
-// photos: empty masks skip the per-scene tint layer). The previous section-based
-// homepage lives in git history (page-classic.tsx.bak, removed 2026-07-08).
-// Title/description/OG come from the root layout; canonical is declared here.
+// The practice is permanently closed. src/proxy.ts sends every other page here.
+// The full former site is in git history on `main` before this change.
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
-const AURORA_IMAGES = [
-  "/images/home/aurora1.webp", // DPC
-  "/images/home/aurora2.webp", // Hormone
-  "/images/home/aurora3.webp", // Hyperbaric
-  "/images/home/aurora4.webp", // Our Story
-  "/images/home/aurora5-night.webp", // Reviews
-  "/images/home/aurora6.webp", // Our Journey — sunrise
-];
 
-const NO_MASKS = ["", "", "", "", "", ""];
-
-export default function Home() {
+export default function ClosedPage() {
+  const { email } = clinicFacts.contact;
   return (
-    <>
-      {/* SEO: keyword-rich H1 (visually hidden). Clinic structured data lives in
-          the root layout's @graph — don't add a second MedicalClinic node here. */}
-      <h1 className="sr-only">
-        Colorado Springs Health Collective — Direct Primary Care, Hormone Therapy &amp; Hyperbaric Oxygen in Colorado Springs, CO.
-      </h1>
-      <PreviewHomeClient images={AURORA_IMAGES} masks={NO_MASKS} label="" />
-      <HomeContentBand />
-    </>
+    <div className="flex min-h-dvh flex-col items-center justify-center px-6 py-16 text-center" style={{ background: "#101a25", color: "hsl(210, 40%, 89%)" }}>
+      <div className="w-full max-w-lg">
+        <Image src="/logo-main.png" alt="Colorado Springs Health Collective" width={140} height={140} priority className="mx-auto mb-8 h-auto" />
+        <h1 className="mb-5 text-3xl font-semibold text-white">Colorado Springs Health Collective has closed</h1>
+        <p className="mb-5 text-lg leading-relaxed">
+          We are no longer seeing patients. Thank you for trusting us with your care.
+        </p>
+        <p className="text-lg leading-relaxed">
+          For medical records or billing questions, email{" "}
+          <a href={`mailto:${email}`} className="break-words underline" style={{ color: "hsl(177, 70%, 65%)" }}>{email}</a>.
+        </p>
+        <p className="mt-10 text-sm">In an emergency, call 911.</p>
+        <p className="mt-6 flex justify-center gap-6 text-sm">
+          <Link href="/privacy-policy" className="underline">Privacy Policy</Link>
+          <Link href="/hipaa-notice" className="underline">HIPAA Notice</Link>
+        </p>
+      </div>
+    </div>
   );
 }

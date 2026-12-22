@@ -23,38 +23,8 @@ const nextConfig: NextConfig = {
         destination: "https://coshealthcollective.com/:path*",
         permanent: true,
       },
-      // Consolidated routes (2026-07): /members duplicated /resources, and the
-      // two training stubs merged into /personal-training.
-      { source: "/members", destination: "/resources", permanent: true },
-      { source: "/strength-wellness-coaching", destination: "/personal-training", permanent: true },
-      // 2026-07: the standalone women's health page merged INTO /hormone —
-      // women's care is the flagship and now IS the hormone page. The quiz
-      // still lives at /hormone/womens-health/quiz (not redirected).
-      { source: "/hormone/womens-health", destination: "/hormone", permanent: true },
-      // Short QR-code routes for PRINTED material (fridge magnet). Short URLs
-      // keep the QR sparse enough to scan at small print sizes. 302 on purpose
-      // so the printed codes can be retargeted without reprinting. Do NOT
-      // remove — magnets in the wild point here forever.
-      {
-        source: "/uc",
-        destination:
-          "https://colorado-springs-health-collective-direct-primary-care.hint.com/booking?appointment-type=appty-c127397b6906edd2&source=magnet",
-        permanent: false,
-      },
-      {
-        source: "/th",
-        destination:
-          "https://colorado-springs-health-collective-direct-primary-care.hint.com/booking?appointment-type=appty-ec8b65946e958f69&source=magnet",
-        permanent: false,
-      },
-      // Vehicle door-decal QR (car-decal-door). 302 on purpose so printed
-      // vinyl can be retargeted without a reprint. Must be DEPLOYED before
-      // any decal with the QR goes to the print shop.
-      {
-        source: "/car",
-        destination: "/?source=car-decal",
-        permanent: false,
-      },
+      // Practice closed: all other paths, including the printed QR links
+      // (/uc, /th, /car), are sent to "/" by src/proxy.ts.
     ];
   },
 };
